@@ -549,32 +549,32 @@ function MetricCard({
 }) {
   return (
     <Card
-      className={cn('p-5', onClick && 'cursor-pointer', highlight && 'ring-2 ring-emerald-500 ring-offset-2')}
+      className={cn('p-4 sm:p-5', onClick && 'cursor-pointer', highlight && 'ring-2 ring-emerald-500 ring-offset-2')}
       hover={!!onClick}
       onClick={onClick}
     >
-      <div className="flex items-start justify-between">
+      <div className="flex items-start justify-between gap-2">
         <div className="flex-1 min-w-0">
-          <p className="text-sm font-medium text-slate-500 truncate">{title}</p>
-          <p className="mt-1.5 text-2xl font-bold text-slate-900">{value}</p>
+          <p className="text-xs sm:text-sm font-medium text-slate-500 truncate">{title}</p>
+          <p className="mt-1 text-xl sm:text-2xl font-bold text-slate-900 truncate">{value}</p>
           {subtitle && (
-            <p className="mt-1 text-xs text-slate-400">{subtitle}</p>
+            <p className="mt-0.5 text-xs text-slate-400 truncate">{subtitle}</p>
           )}
           {trend && (
-            <div className="mt-2 flex items-center gap-1.5">
+            <div className="mt-1.5 flex items-center gap-1 flex-wrap">
               <span className={cn(
-                'inline-flex items-center gap-0.5 text-xs font-semibold px-2 py-0.5 rounded-full',
+                'inline-flex items-center gap-0.5 text-xs font-semibold px-1.5 py-0.5 rounded-full',
                 trendUp ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'
               )}>
                 {trendUp ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3" />}
                 {trend}
               </span>
-              <span className="text-xs text-slate-400">vs last week</span>
+              <span className="text-xs text-slate-400 hidden sm:inline">vs last week</span>
             </div>
           )}
         </div>
-        <div className={cn('p-3 rounded-xl flex-shrink-0', bgColor)}>
-          <Icon className={cn('w-5 h-5', iconColor)} />
+        <div className={cn('p-2 sm:p-3 rounded-xl flex-shrink-0', bgColor)}>
+          <Icon className={cn('w-4 h-4 sm:w-5 sm:h-5', iconColor)} />
         </div>
       </div>
     </Card>
@@ -608,14 +608,14 @@ function StatCard({
   };
 
   return (
-    <Card className="p-4">
-      <div className="flex items-center justify-between">
-        <div>
-          <p className="text-sm text-slate-500">{label}</p>
-          <p className="mt-1 text-xl font-bold text-slate-900">{value}</p>
+    <Card className="p-3 sm:p-4">
+      <div className="flex items-center justify-between gap-2">
+        <div className="min-w-0">
+          <p className="text-xs text-slate-500 truncate">{label}</p>
+          <p className="mt-0.5 text-lg sm:text-xl font-bold text-slate-900">{value}</p>
           {change && (
             <div className={cn(
-              'mt-1 text-xs font-medium flex items-center gap-0.5',
+              'mt-0.5 text-xs font-medium flex items-center gap-0.5',
               change.positive ? 'text-emerald-600' : 'text-red-600'
             )}>
               {change.positive ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3" />}
@@ -624,8 +624,8 @@ function StatCard({
           )}
         </div>
         {Icon && (
-          <div className={cn('p-3 rounded-xl', colorClasses[color])}>
-            <Icon className="w-5 h-5" />
+          <div className={cn('p-2 sm:p-3 rounded-xl flex-shrink-0', colorClasses[color])}>
+            <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
         )}
       </div>
@@ -1125,27 +1125,27 @@ function DashboardView({ onNewOrder, onNavigate }: { onNewOrder: () => void; onN
   const returnRate = totalOrders > 0 ? Math.round((returnedOrders / totalOrders) * 100) : 0;
 
   return (
-    <div className="space-y-6 pb-8">
+    <div className="space-y-4 sm:space-y-6 pb-8">
       {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div className="flex items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Dashboard</h1>
-          <p className="text-slate-500 mt-0.5">Welcome back! Here's your business overview for today.</p>
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900">Dashboard</h1>
+          <p className="text-xs sm:text-sm text-slate-500 mt-0.5">Welcome back! Here's your business overview for today.</p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
           <div className="flex items-center gap-2 px-3 py-1.5 bg-slate-100 rounded-lg text-sm">
             <Calendar className="w-4 h-4 text-slate-500" />
-            <span className="text-slate-600">{formatDate(new Date())}</span>
+            <span className="text-slate-600 text-xs sm:text-sm">{formatDate(new Date())}</span>
           </div>
           <Button variant="primary" onClick={onNewOrder}>
             <Plus className="w-4 h-4" />
-            New Order
+            <span className="hidden xs:inline sm:inline">New Order</span>
           </Button>
         </div>
       </div>
 
       {/* Main Metrics Row */}
-      <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
         <MetricCard
           title="Total Orders"
           value={totalOrders.toString()}
@@ -1200,7 +1200,7 @@ function DashboardView({ onNewOrder, onNavigate }: { onNewOrder: () => void; onN
       </div>
 
       {/* Secondary Metrics */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
         <StatCard label="Avg Order Value" value={formatCurrency(avgOrderValue)} change={{ value: 5, positive: true }} icon={Target} color="purple" />
         <StatCard label="Delivery Rate" value={`${deliveryRate}%`} change={{ value: 3, positive: true }} icon={PackageCheck} color="emerald" />
         <StatCard label="Return Rate" value={`${returnRate}%`} change={{ value: 1, positive: false }} icon={RefreshCw} color="red" />
@@ -1212,9 +1212,9 @@ function DashboardView({ onNewOrder, onNavigate }: { onNewOrder: () => void; onN
       {/* Alerts Row */}
       {lowStockProducts.length > 0 && (
         <Card className="p-4 border-amber-200 bg-gradient-to-r from-amber-50 to-orange-50">
-          <div className="flex items-start gap-3">
+          <div className="flex flex-wrap items-start gap-3">
             <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
-            <div className="flex-1">
+            <div className="flex-1 min-w-0">
               <p className="font-medium text-amber-900">Low Stock Alert</p>
               <p className="text-sm text-amber-700 mt-0.5">
                 {lowStockProducts.length} products are running low: {lowStockProducts.slice(0, 3).map(p => p.name).join(', ')}
@@ -1227,9 +1227,9 @@ function DashboardView({ onNewOrder, onNavigate }: { onNewOrder: () => void; onN
       )}
 
       {/* Charts Row */}
-      <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
         {/* Recent Orders */}
-        <Card className="xl:col-span-2">
+        <Card className="lg:col-span-2">
           <div className="p-5 border-b border-slate-200 flex items-center justify-between">
             <div>
               <h2 className="font-semibold text-slate-900">Recent Orders</h2>
@@ -1244,12 +1244,12 @@ function DashboardView({ onNewOrder, onNavigate }: { onNewOrder: () => void; onN
             <table className="w-full">
               <thead>
                 <tr className="border-b border-slate-100">
-                  <th className="text-left px-5 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Order</th>
-                  <th className="text-left px-5 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Customer</th>
-                  <th className="text-left px-5 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Amount</th>
-                  <th className="text-left px-5 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Payment</th>
-                  <th className="text-left px-5 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Status</th>
-                  <th className="text-left px-5 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Action</th>
+                  <th className="text-left px-3 sm:px-5 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Order</th>
+                  <th className="text-left px-3 sm:px-5 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Customer</th>
+                  <th className="text-left px-3 sm:px-5 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Amount</th>
+                  <th className="text-left px-3 sm:px-5 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider hidden sm:table-cell">Payment</th>
+                  <th className="text-left px-3 sm:px-5 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Status</th>
+                  <th className="text-left px-3 sm:px-5 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider hidden md:table-cell">Action</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-50">
@@ -1257,25 +1257,25 @@ function DashboardView({ onNewOrder, onNavigate }: { onNewOrder: () => void; onN
                   const customer = getCustomer(order.customerId);
                   return (
                     <tr key={order.id} className="hover:bg-slate-50/50 transition-colors">
-                      <td className="px-5 py-3">
-                        <span className="font-semibold text-emerald-600">{order.orderNumber}</span>
+                      <td className="px-3 sm:px-5 py-3">
+                        <span className="font-semibold text-emerald-600 text-xs sm:text-sm">{order.orderNumber}</span>
                       </td>
-                      <td className="px-5 py-3">
-                        <p className="font-medium text-slate-900">{customer?.name}</p>
-                        <p className="text-xs text-slate-500">{customer?.phone}</p>
+                      <td className="px-3 sm:px-5 py-3">
+                        <p className="font-medium text-slate-900 text-sm">{customer?.name}</p>
+                        <p className="text-xs text-slate-500 hidden sm:block">{customer?.phone}</p>
                       </td>
-                      <td className="px-5 py-3 font-semibold text-slate-900">{formatCurrency(calculateTotal(order))}</td>
-                      <td className="px-5 py-3">
+                      <td className="px-3 sm:px-5 py-3 font-semibold text-slate-900 text-sm">{formatCurrency(calculateTotal(order))}</td>
+                      <td className="px-3 sm:px-5 py-3 hidden sm:table-cell">
                         <Badge variant={order.payment} size="xs">
                           {paymentStatusOptions.find(p => p.value === order.payment)?.label}
                         </Badge>
                       </td>
-                      <td className="px-5 py-3">
+                      <td className="px-3 sm:px-5 py-3">
                         <Badge variant={order.status} size="xs">
                           {orderStatusOptions.find(s => s.value === order.status)?.label}
                         </Badge>
                       </td>
-                      <td className="px-5 py-3">
+                      <td className="px-3 sm:px-5 py-3 hidden md:table-cell">
                         <div className="flex items-center gap-0.5">
                           <button className="p-1.5 text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg transition-colors">
                             <Eye className="w-4 h-4" />
@@ -1296,7 +1296,7 @@ function DashboardView({ onNewOrder, onNavigate }: { onNewOrder: () => void; onN
         {/* Order Status Chart */}
         <Card className="p-5">
           <h2 className="font-semibold text-slate-900 mb-4">Order Status</h2>
-          <div className="h-48">
+          <div className="h-40 sm:h-48">
             <ResponsiveContainer width="100%" height="100%">
               <RechartsPieChart>
                 <Pie
@@ -1334,7 +1334,7 @@ function DashboardView({ onNewOrder, onNavigate }: { onNewOrder: () => void; onN
       </div>
 
       {/* Second Row */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
         {/* Sales Trend */}
         <Card className="p-5">
           <div className="flex items-center justify-between mb-4">
@@ -1344,7 +1344,7 @@ function DashboardView({ onNewOrder, onNavigate }: { onNewOrder: () => void; onN
               <option>Last 30 days</option>
             </select>
           </div>
-          <div className="h-56">
+          <div className="h-44 sm:h-56">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={salesByDay}>
                 <defs>
@@ -1452,7 +1452,7 @@ function DashboardView({ onNewOrder, onNavigate }: { onNewOrder: () => void; onN
       </div>
 
       {/* Quick Actions & Delivery Performance */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
         {/* Quick Actions */}
         <Card className="p-5">
           <h2 className="font-semibold text-slate-900 mb-4">Quick Actions</h2>
@@ -1506,7 +1506,7 @@ function DashboardView({ onNewOrder, onNavigate }: { onNewOrder: () => void; onN
         {/* Delivery Performance */}
         <Card className="p-5">
           <h2 className="font-semibold text-slate-900 mb-4">Delivery Performance</h2>
-          <div className="h-48">
+          <div className="h-40 sm:h-48">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={deliveryPerformance} layout="vertical">
                 <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" horizontal={false} />
@@ -1524,11 +1524,11 @@ function DashboardView({ onNewOrder, onNavigate }: { onNewOrder: () => void; onN
               </BarChart>
             </ResponsiveContainer>
           </div>
-          <div className="mt-4 grid grid-cols-4 gap-2 text-center">
+          <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
             {deliveryPerformance.map((item) => (
               <div key={item.name} className="p-2 bg-slate-50 rounded-lg">
                 <div className="w-2.5 h-2.5 rounded-full mx-auto mb-1" style={{ backgroundColor: item.color }} />
-                <p className="text-lg font-bold text-slate-900">{item.value}%</p>
+                <p className="text-base sm:text-lg font-bold text-slate-900">{item.value}%</p>
                 <p className="text-xs text-slate-500">{item.name}</p>
               </div>
             ))}
@@ -1548,7 +1548,7 @@ function DashboardView({ onNewOrder, onNavigate }: { onNewOrder: () => void; onN
             <p className="text-xl font-bold text-emerald-600">{formatCurrency(salesByMonth.reduce((s, m) => s + m.sales, 0))}</p>
           </div>
         </div>
-        <div className="h-64">
+        <div className="h-48 sm:h-64">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={salesByMonth}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
