@@ -751,34 +751,46 @@ function Sidebar({
         </div>
 
         {/* Navigation */}
-        <nav className="flex-1 p-3 space-y-0.5 overflow-y-auto">
-          {navItems.map((item) => (
-            <div key={item.id}>
-              {item.divider && <div className="h-px bg-slate-100 my-2 mx-2" />}
-              <button
-                onClick={() => handleNavClick(item.id)}
-                className={cn(
-                  'w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200',
-                  currentView === item.id
-                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-sm'
-                    : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+        <nav className="flex-1 px-3 py-2 space-y-0.5 overflow-y-auto">
+          {navItems.map((item) => {
+            const isActive = currentView === item.id;
+            return (
+              <div key={item.id}>
+                {item.divider && (
+                  <div className="h-px bg-slate-100 my-3 mx-1" />
                 )}
-              >
-                <item.icon className="w-5 h-5 flex-shrink-0" />
-                <span className="flex-1 text-left">{item.label}</span>
-                {item.badge && (
+                <button
+                  onClick={() => handleNavClick(item.id)}
+                  className={cn(
+                    'w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 group',
+                    isActive
+                      ? 'bg-emerald-50 text-emerald-700'
+                      : 'text-slate-500 hover:bg-slate-50 hover:text-slate-800'
+                  )}
+                >
                   <span className={cn(
-                    'px-2 py-0.5 rounded-full text-xs font-semibold',
-                    currentView === item.id
-                      ? 'bg-emerald-200 text-emerald-800'
-                      : 'bg-slate-100 text-slate-600'
+                    'flex items-center justify-center w-8 h-8 rounded-lg flex-shrink-0 transition-all duration-150',
+                    isActive
+                      ? 'bg-emerald-100 text-emerald-600'
+                      : 'text-slate-400 group-hover:text-slate-600'
                   )}>
-                    {item.badge}
+                    <item.icon className="w-4 h-4" />
                   </span>
-                )}
-              </button>
-            </div>
-          ))}
+                  <span className="flex-1 text-left">{item.label}</span>
+                  {item.badge && (
+                    <span className={cn(
+                      'min-w-[22px] h-5 px-1.5 flex items-center justify-center rounded-full text-xs font-semibold',
+                      isActive
+                        ? 'bg-emerald-100 text-emerald-700'
+                        : 'bg-slate-100 text-slate-500'
+                    )}>
+                      {item.badge}
+                    </span>
+                  )}
+                </button>
+              </div>
+            );
+          })}
         </nav>
 
         {/* Stats Summary */}
