@@ -92,6 +92,3 @@ No automated test suite or CI workflow is configured in this repository yet; ver
 3. **Courier integration** — create consignments and sync delivery status.
 4. **Tests & CI** — component/unit tests and GitHub Actions on every push.
 
----
-
-Built by [Safkat Khan](https://github.com/0xSafkat20).
